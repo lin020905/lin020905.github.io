@@ -7,7 +7,7 @@
   height: 100%;
   z-index: 900;
   pointer-events: none;
-  color: #ffffff;
+  color: var(--text-color, #ffffff);
 }
 
 .pixel-trail[hidden] { display: none; }
