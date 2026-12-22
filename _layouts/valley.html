@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{%- assign valley_file = page.valley_card -%}
+{%- if valley_file == nil or valley_file == '' -%}{%- assign valley_file = page.slug | default: 'page' -%}{%- assign valley_file = valley_file | append: '.md' -%}{%- endif -%}
+<section class="site-hero site-hero--page" data-valley data-word="Lin's blog" aria-label="{% if page.lang == 'en' %}Lin's blog — interactive pixel valley{% else %}Lin's blog — 可交互的像素山谷{% endif %}">
+  <canvas class="scene-canvas" aria-hidden="true"></canvas>
+  <div class="hero-overlay hero-overlay--center">
+    {%- include header.html -%}
+    <div class="hero-card hero-card--center">
+      <div class="hero-card-bar" aria-hidden="true">
+        <span class="hero-dots"><i></i><i></i><i></i></span>
+        <span class="hero-card-path">~/{{ valley_file }}</span>
+      </div>
+      <div class="hero-card-body">
+        <p class="hero-prompt" aria-hidden="true"><span class="p-usr">lin@blog</span><span class="p-sep">:</span><span class="p-path">~</span><span class="p-sep"> $</span> cat {{ valley_file }}<span class="hero-cursor"></span></p>
+        <div class="hero-content">
+          {{ content }}
+        </div>
+      </div>
+    </div>
+    {%- include footer.html -%}
+  </div>
+</section>

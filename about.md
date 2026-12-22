@@ -1,7 +1,10 @@
 ---
 layout: page
 title: /about
+nav_zh: /关于
+nav_en: /about
 permalink: /about/
+valley_card: about.md
 ---
 
 <section data-lang="zh" markdown="1">

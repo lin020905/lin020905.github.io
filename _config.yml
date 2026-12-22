@@ -6,7 +6,8 @@ lang: "zh-CN"
 timezone: "Asia/Shanghai"
 
 header_pages:
-  - index.md
+  - head.md
+  - posts.md
   - about.md
   - contact.md
 

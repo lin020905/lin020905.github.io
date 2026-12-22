@@ -27,9 +27,12 @@ script-src 'self';
   {%- include head.html -%}
 
   <body{% if page.title_zh %} data-title-zh="{{ page.title_zh | escape }}"{% endif %}{% if page.title_en %} data-title-en="{{ page.title_en | escape }}"{% endif %}>
-    {%- if page.url == '/' -%}
-      {%- include entrance.html -%}
-    {%- endif -%}
+    {%- if page.layout == 'home' or page.layout == 'page' or page.layout == 'post' -%}
+      {%- if page.layout == 'home' -%}{%- include entrance.html -%}{%- endif -%}
+      <main>
+        {{ content }}
+      </main>
+    {%- else -%}
     <div class="container">
 
       {%- include header.html -%}
@@ -41,5 +44,6 @@ script-src 'self';
     {%- include footer.html -%}
 
     </div>
+    {%- endif -%}
   </body>
 </html>

@@ -1,7 +1,10 @@
 ---
 title: /contact
+nav_zh: /联系
+nav_en: /contact
 layout: page
 permalink: /contact/
+valley_card: contact.md
 ---
 
 {% assign form_endpoint = site.contact_form_endpoint | default: "" %}
