@@ -17,7 +17,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 const easeInOutQuad = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-const WAVE_MS = 2000;
+const WAVE_MS = 1300;
 
 const VERT = `#version 300 es
 in vec2 a;
@@ -241,7 +241,7 @@ void main() {
     vec2 away = c - uWaves[i].xy;
     float dist = length(away);
     float d = dist - uWaves[i].z;
-    if (d + b * 110.0 < 0.0) hour = int(uWaves[i].w);
+    if (d + b * 80.0 < 0.0) hour = int(uWaves[i].w);
     float r = exp(-d * d / 7000.0);
     ring = max(ring, r);
     q -= away / max(dist, 1.0) * r * 22.0;
@@ -764,7 +764,7 @@ function createProgram(gl) {
       const rect = canvas.getBoundingClientRect();
       const x = clientX - rect.left;
       const y = clientY - rect.top;
-      if (waves.length === WAVE_COUNT) hourNow = waves.shift().hour;
+      if (waves.length === WAVE_COUNT) waves.shift();
       waves = [
         ...waves,
         {
