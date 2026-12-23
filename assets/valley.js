@@ -16,6 +16,8 @@ const WAVE_COUNT = 3;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+const easeInOutQuad = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const WAVE_MS = 2000;
 
 const VERT = `#version 300 es
 in vec2 a;
@@ -239,10 +241,10 @@ void main() {
     vec2 away = c - uWaves[i].xy;
     float dist = length(away);
     float d = dist - uWaves[i].z;
-    if (d + b * 70.0 < 0.0) hour = int(uWaves[i].w);
-    float r = exp(-d * d / 2600.0);
+    if (d + b * 110.0 < 0.0) hour = int(uWaves[i].w);
+    float r = exp(-d * d / 7000.0);
     ring = max(ring, r);
-    q -= away / max(dist, 1.0) * r * 16.0;
+    q -= away / max(dist, 1.0) * r * 22.0;
   }
 
   // --- valley scene at the (refracted) position q ---
@@ -403,7 +405,7 @@ void main() {
   }
 
   // shockwave ring highlight
-  if (forced < 0 && b < ring * 0.4) forced = 15;
+  if (forced < 0 && b < ring * 0.45) forced = 15;
 
   int inkIdx = forced >= 0 ? forced : dither(col, b);
   vec3 rgb = ink(inkIdx, forcedHour);
@@ -510,16 +512,12 @@ function createProgram(gl) {
       const next = (hourIdx + 1) % SCENE_HOURS.length;
       hourIdx = next;
       const id = SCENE_HOURS[next];
-      const rect = hero.getBoundingClientRect();
-      const w = rect.width || window.innerWidth;
-      const h = rect.height || window.innerHeight;
-      const rx = clientX - rect.left;
-      const ry = clientY - rect.top;
-      const reach = Math.hypot(Math.max(rx, w - rx), Math.max(ry, h - ry)) + 140;
       waveSeq += 1;
-      notifyHour(id);
       if (engine) engine.turnTo(next, clientX, clientY);
-      else setFallbackHour(id);
+      else {
+        setFallbackHour(id);
+        notifyHour(id);
+      }
     };
 
     const initScene = () => {
@@ -867,9 +865,12 @@ function createProgram(gl) {
       time += dt;
       if (introT < 1) introT = Math.min(1, (now - introStart) / introMs);
       waves.forEach((wv) => {
-        wv.r = easeOutCubic(clamp01((now - wv.start) / 1700)) * wv.reach;
+        wv.r = easeInOutQuad(clamp01((now - wv.start) / WAVE_MS)) * wv.reach;
       });
-      while (waves.length && waves[0].r >= waves[0].reach) hourNow = waves.shift().hour;
+      while (waves.length && waves[0].r >= waves[0].reach) {
+        hourNow = waves.shift().hour;
+        notifyHour(SCENE_HOURS[hourNow] || "day");
+      }
       const k = 1 - Math.exp(-dt * 4);
       look.x += ((K.inside ? (K.x / w) * 2 - 1 : 0) - look.x) * k;
       look.y += ((K.inside ? (K.y / h) * 2 - 1 : 0) - look.y) * k;
